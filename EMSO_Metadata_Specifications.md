@@ -64,14 +64,14 @@ footnote text. Footnote indices already published shall not be reassigned or ren
 carries no footnote index, or an index other than `1`, is blank-separated.
 
 3. A comma is reserved as a list separator and shall not appear inside an attribute value. When a value taken from a
-controlled vocabulary contains a comma in its preferred label, the comma is replaced by a semicolon (`;`). The
+controlled vocabulary contains a comma in its preferred label, the comma is replaced by a hyphen (`-`). The
 substitution applies only to the value as written in the dataset; the term is still identified unambiguously by its
 accompanying URI and URN. Compliance tests apply the same substitution to the vocabulary labels before comparing, so
 the substituted form is the compliant one.
 
 ```yaml
   # the P02 preferred label is "Shellfish morphology, age and physiology"
-  keywords: "Shellfish morphology; age and physiology, CTD"
+  keywords: "Shellfish morphology- age and physiology, CTD"
 ```
 
 #### Variable naming
