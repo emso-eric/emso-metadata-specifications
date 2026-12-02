@@ -239,7 +239,7 @@ Unlike other variables, the coordinate variables are limited to the following ta
 | precise_longitude | deployment_longitude | false     | float                    | accurate lontidue of the measurement                 | [ALONGP01](https://vocab.nerc.ac.uk/collection/P01/current/ALONGP01/) |
 | sensor_id         | n/a                  | true      | string                   | identifier of the sensor that took the measurement   | [NMSPINST](https://vocab.nerc.ac.uk/collection/P01/current/NMSPINST/) |
 | platform_id       | platform_id          | true      | string                   | identifier of the platform that took the measurement | [NMSPPF01](https://vocab.nerc.ac.uk/collection/P01/current/NMSPPF01/) |
-| time_end          | n/a                  | false     | seconds since 1970-01-01 | time end of measurements                             | [ELTMEP01](https://vocab.nerc.ac.uk/collection/P01/current/ELTMEP01/)    |
+| time_end          | n/a                  | false     | seconds since 1970-01-01 | time end of measurements                             | [ELTMEP01](https://vocab.nerc.ac.uk/collection/P01/current/ELTMEP01/) |
  
 
 Following the CF conventions, an idealized time series is defined at a single, stable point location. However, there are examples of time series, such as cabled
@@ -448,24 +448,30 @@ should be linked to the OSO ontology.
 
 The following attributes are expected in `platform` variables:
 
-| Variable Attributes | Description                                                       | Compliance test            | Required | Multiple |
-|---------------------|-------------------------------------------------------------------|----------------------------|----------|----------|
-| $name               | platform name, should be unique                                   | data_type#str              | true     | false    |
-| variable_type       | Attribute indicating the variable type                            | equals#platform            | true     | false    |
-| long_name           | human-readable label for the variable                             | data_type#str              | true     | false    |
-| platform_id         | identifier of the platform used within the `platform_id` variable | data_type#str              | true     | false    |
-| platform_type_name  | Platform type L06 preferred label                                 | sdn_vocab_pref_label#L06   | true     | false    |
-| platform_type_urn   | Platform type L06 URN                                             | sdn_vocab_urn#L06          | true     | false    |
-| platform_type_uri   | Platform type L06 URI                                             | sdn_vocab_uri#L06          | true     | false    |
-| emso_platform_name  | Link to the platform entry in OSO ontology                        | oso_ontology_name#platform | true     | false    |
-| emso_platform_uri   | Link to the platform entry in OSO ontology                        | oso_ontology_uri#platform  | true     | false    |
-| goos_passport_id    | Global Ocean Observing System (GOOS) Passport identifier          | data_type#str              | true     | false    |
-| wmo_platform_code   | World Meteorological Organization (WMO) platform code             | data_type#str              | false    | false    |
-| platform_reference  | Link to additional information                                    | data_type#uri              | false    | false    |
-| comment             | free-text to add additional comment s                             | data_type#str              | false    | false    |
-| latitude            | nominal latitude (for fixed-point platforms only)                 | data_type#float            | false    | false    |
-| longitude           | nominal longitude (for fixed-point platforms only)                | data_type#float            | false    | false    |
-| depth               | nominal depth (for fixed-point platforms with one depth level)    | data_type#float            | false    | false    |
+| Variable Attributes | Description                                                                                                                                                | Compliance test            | Required | Multiple |
+|---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------|----------|----------|
+| $name               | platform name, should be unique                                                                                                                            | data_type#str              | true     | false    |
+| variable_type       | Attribute indicating the variable type                                                                                                                     | equals#platform            | true     | false    |
+| long_name           | human-readable label for the variable                                                                                                                      | data_type#str              | true     | false    |
+| platform_id         | identifier of the platform used within the `platform_id` variable                                                                                          | data_type#str              | true     | false    |
+| platform_type_name  | Platform type L06 preferred label                                                                                                                          | sdn_vocab_pref_label#L06   | true     | false    |
+| platform_type_urn   | Platform type L06 URN                                                                                                                                      | sdn_vocab_urn#L06          | true     | false    |
+| platform_type_uri   | Platform type L06 URI                                                                                                                                      | sdn_vocab_uri#L06          | true     | false    |
+| emso_platform_name  | Link to the platform entry in OSO ontology                                                                                                                 | oso_ontology_name#platform | true     | false    |
+| emso_platform_uri   | Link to the platform entry in OSO ontology                                                                                                                 | oso_ontology_uri#platform  | true     | false    |
+| goos_passport_id    | GOOS Passport identifier associated with the platform deployment. For multiple deployments, use comma-separated values in deployment order (oldest first)  | data_type#str              | true     | true     |
+| platform_deployment_date            | Date of platform deployment in UTC. For multiple deployments, use comma-separated values ordered chronologically (oldest first).           | data_type#datetime         | true     | true     |
+| platform_recovery_date              | Date of platform recovery in UTC. For multiple deployments, use comma-separated values in deployment order (oldest first).                 | data_type#datetime         | false    | true     |
+| platform_deployment_ship_name       | Name of the deployment vessel. For multiple deployments, use comma-separated values in deployment order (oldest first)                     | data_type#str              | false    | true     |
+| platform_deployment_ship_IMO_number | IMO number of the deployment vessel. For multiple deployments, use comma-separated values in deployment order (oldest first).              | data_type#str              | false    | true     |
+| platform_deployment_ship_ICES_code  | ICES code of the deployment vessel. For multiple deployments, use comma-separated values in deployment order (oldest first).               | data_type#str              | false    | true     |
+| platform_deployment_comments        | Free-text comments on platform deployment. For multiple deployments, use comma-separated values in deployment order (oldest first).        | data_type#str              | false    | true     |
+| wmo_platform_code   | World Meteorological Organization (WMO) platform code                                                                                                      | data_type#str              | false    | false    |
+| platform_reference  | Link to additional information                                                                                                                             | data_type#uri              | false    | false    |
+| comment             | free-text to add additional comment s                                                                                                                      | data_type#str              | false    | false    |
+| latitude            | nominal latitude (for fixed-point platforms only)                                                                                                          | data_type#float            | false    | false    |
+| longitude           | nominal longitude (for fixed-point platforms only)                                                                                                         | data_type#float            | false    | false    |
+| depth               | nominal depth (for fixed-point platforms with one depth level)                                                                                             | data_type#float            | false    | false    |
 
 
 ## Controlled Vocabularies ##
