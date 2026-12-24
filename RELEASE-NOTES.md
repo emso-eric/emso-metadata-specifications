@@ -2,6 +2,7 @@
 * Fixing wrong URL in example GCMD keywords
 * Adding a note of ERDDAP casing in GCMD keywords
 * Adding cruise information as optional
+* Adding as optional platform deployment / recovery / ship names and codes
 
 ## version 1.0.8 ##
 * 'sensor_type_*' is now multiple
