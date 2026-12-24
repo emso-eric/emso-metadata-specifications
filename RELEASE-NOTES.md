@@ -1,3 +1,8 @@
+## version 1.0.9 ##
+* Fixing wrong URL in example GCMD keywords
+* Adding a note of ERDDAP casing in GCMD keywords
+* Adding cruise information as optional
+
 ## version 1.0.8 ##
 * 'sensor_type_*' is now multiple
 * mandatory goos_passport_id

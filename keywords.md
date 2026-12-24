@@ -116,6 +116,10 @@ Example:
 
 - Partial labels (e.g., `SALINITY`) are **not allowed**
 
+It is **recommended** to write GCMD keywords in upper case, as in the GCMD vocabulary.
+However, some tools such as ERDDAP may change the case (e.g. `Earth Science > Oceans > Salinity/Density > Salinity`).
+Since keyword labels are compared case-insensitively, both forms are considered valid.
+
 ---
 
 ### 8. No explicit mapping required
@@ -155,9 +159,9 @@ Keywords may cover different aspects of the dataset, including thematic classifi
   keywords_uri:
     - "https://w3id.org/earthsemantics/OSO#Balearic_Sea"
     - "http://vocab.nerc.ac.uk/collection/P02/current/CNDC/"
-    - "https://cmr.earthdata.nasa.gov/kms/concept/7e95b5fc-1d58-431a-af36-948b29fa870d"
-    - "https://cmr.earthdata.nasa.gov/kms/concept/46206e8c-8def-406f-9e62-da4e74633a58"
-    - "https://cmr.earthdata.nasa.gov/kms/concept/dd025312-0d27-44e0-ae05-7cfcc1aa17f0"
+    - "https://gcmd.earthdata.nasa.gov/kms/concept/7e95b5fc-1d58-431a-af36-948b29fa870d"
+    - "https://gcmd.earthdata.nasa.gov/kms/concept/46206e8c-8def-406f-9e62-da4e74633a58"
+    - "https://gcmd.earthdata.nasa.gov/kms/concept/dd025312-0d27-44e0-ae05-7cfcc1aa17f0"
     - "http://www.eionet.europa.eu/gemet/concept/6224"
     - "http://vocab.nerc.ac.uk/collection/L05/current/130/"
     - "https://w3id.org/earthsemantics/OSO#OBSEA"
